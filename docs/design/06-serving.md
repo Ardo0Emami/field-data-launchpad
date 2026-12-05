@@ -37,10 +37,14 @@ Dependency `auth_context` runs on every `/v1` route and returns an immutable `Pr
 ### 1.4 `launchpad token mint` (demo/test only)
 `launchpad token mint --tenant alder --role reviewer --brands A --territories EAST,WEST [--ttl 15m] [--kid fixture-1]` prints the JWT and nothing else to stdout (so it pipes into the clipboard). Defaults: TTL 15 min, max 60 min (larger = exit 2). `--brands`/`--territories` default to `*`. Refuses in prod (exit 2, 01 §4). Tenant must exist in configs. Operator tokens for the demo: `--role operator`.
 
-### 1.5 Demo login: paste box (decision)
-Options: (a) CLI prints a URL with the token in the fragment; (b) UI paste box. **Chosen: paste box.** Rationale: spec §6 forbids credentials in UI URLs; a fragment is a URL credential that lands in terminal scrollback, shell history and screen recordings, and needs one more code path (strip with `history.replaceState`). The paste box needs one input and no URL handling. Cost: one extra paste per 15 min token, acceptable for a demo.
+### 1.5 Demo and test login (users and credentials from `.env`)
+`POST /v1/auth/login` exists **only in demo and test** (404 in prod, like the preview flag). Body `{"username": "...", "password": "..."}`; response `{"access_token": "<jwt>", "expires_at": "...Z"}`; any failure is the generic 401 envelope, never "unknown user" vs "wrong password". The API signs the token with the same fixture key and claims as `token mint` (TTL 15 min).
 
-UI rules: the token lives only in a module-scoped variable (never `localStorage`, `sessionStorage`, cookies, URL or Playwright screenshots). A reload shows the paste box again. The UI decodes the payload only to show tenant, role and expiry in the top bar (no verification client-side). A 401 from any call clears the token and shows "Session expired. Paste a new token." Prod login (browser obtaining a token from the external issuer) is outside this design; the UI contract is only "a bearer token arrives in memory" (Open issue 1).
+- **Who exists** (non-secret): `configs/users.yml` maps each username to `tenant`, `role`, `brands`, `territories`. Default set: `alder-reviewer`, `alder-operator`, `birch-reviewer`, `birch-operator`, plus `alder-east-reviewer` (brands `A`, territory `EAST`) for scope tests.
+- **Secrets** (in `.env` / `.env.test` only): `LP_USER_PASSWORD__<USERNAME_UPPER_SNAKE>` per user. Comparison uses `hmac.compare_digest` over SHA-256 digests. A user without a password variable cannot log in.
+- `launchpad token mint` stays for tests, benchmarks and the kind smoke.
+
+UI rules: the token lives only in a module-scoped variable (never `localStorage`, `sessionStorage`, cookies, URL or Playwright screenshots). A reload shows the login form again. The UI decodes the payload only to show tenant, role and expiry in the top bar (no verification client-side). A 401 from any call clears the token and shows "Session expired. Sign in again." Production login (an external OIDC issuer minting the same claims) is documented only; the UI contract is "a bearer token arrives in memory" (README Q3).
 
 ## 2. Per-request database access
 ### 2.1 Pool and transaction
@@ -276,7 +280,7 @@ Top bar: product name, tabs (Delivery status, Field plan), tenant + role + token
 | Stale | `freshness.state=stale` | Persistent chip "Stale: week of 9 Nov, newer week expected" on both pages and in the table caption |
 | Superseded | `superseded=true` | Inline notice above the table: "A correction was published after you opened this list. You are viewing generation 1." + "Load latest" (re-requests page 1) |
 | Error | 4xx/5xx other than below | Panel with the envelope `message`, `correlation_id` (selectable) and "Try again" |
-| 401 | expired token | Token paste screen with "Session expired. Paste a new token." |
+| 401 | expired token | Login form with "Session expired. Sign in again." |
 | Preview unavailable | 503 | Inline alert in the drawer; list unaffected |
 
 ### 5.3 Row detail drawer and reasons

@@ -3,3 +3,6 @@ docs/Field_Data_Launchpad_ODAIA_Spec.md
 
 # Python caches
 __pycache__/
+
+# Private implementation plan (not published)
+docs/IMPLEMENTATION_PLAN.md
