@@ -1,0 +1,5 @@
+# Private build specification (not published)
+docs/Field_Data_Launchpad_ODAIA_Spec.md
+
+# Python caches
+__pycache__/
