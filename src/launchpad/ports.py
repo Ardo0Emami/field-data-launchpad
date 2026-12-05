@@ -1,0 +1,43 @@
+"""Ports (01 section 5). Signatures are deliberately small; adapters refine them."""
+
+from datetime import datetime
+from typing import Protocol
+
+
+class Clock(Protocol):
+    def now(self) -> datetime: ...
+
+
+class Sleeper(Protocol):
+    def sleep(self, seconds: float) -> None: ...
+
+
+class ObjectStore(Protocol):
+    def put_if_absent(self, key: str, data: bytes, sha256: str) -> bool: ...
+    def get(self, key: str) -> bytes: ...
+    def head(self, key: str) -> dict[str, object] | None: ...
+    def verify(self, key: str, sha256: str) -> bool: ...
+
+
+class NormalizerRunner(Protocol):
+    def run(self, plan_ref: str, attempt_id: str) -> dict[str, object]: ...
+
+
+class Warehouse(Protocol):
+    def load(self, stage_manifest: dict[str, object], namespace: str) -> None: ...
+    def dbt_build(self, namespace: str) -> None: ...
+    def query_counts(self, namespace: str) -> dict[str, int]: ...
+
+
+class Scorer(Protocol):
+    def score(
+        self, rows: list[dict[str, object]], weights: dict[str, float], correlation_id: str
+    ) -> list[dict[str, object]]: ...
+
+
+class AlertSink(Protocol):
+    def emit(self, alert: dict[str, object]) -> None: ...
+
+
+class FaultInjector(Protocol):
+    def hit(self, point: str) -> str | None: ...
