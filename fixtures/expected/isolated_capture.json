@@ -1,0 +1,10 @@
+{
+  "distinct_versions": 8,
+  "engaged": 4,
+  "identical_copies": 1,
+  "matched": 5,
+  "physical": 9,
+  "sent": 1,
+  "superseded": 2,
+  "visible_tombstones": 1
+}

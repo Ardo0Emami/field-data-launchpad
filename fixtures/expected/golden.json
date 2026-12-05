@@ -1,0 +1,542 @@
+{
+  "alder": {
+    "2026-11-09": {
+      "counts": {
+        "mart_rows": 4,
+        "matched_aggregate_rows": 3,
+        "plan_rows": 3
+      },
+      "mart": [
+        {
+          "allowed_channels": [
+            "REP_CALL"
+          ],
+          "brand": "A",
+          "channel_status": [
+            "EMAIL:DENY",
+            "REP_CALL:ALLOW"
+          ],
+          "eligible_channel_count": 1,
+          "engagement_count": 2,
+          "hcp_id": "HCP-001",
+          "reason_codes": [
+            "ENGAGEMENT_SIGNAL",
+            "RX_SIGNAL"
+          ],
+          "rx_count": 10,
+          "score": 16,
+          "tenant": "alder",
+          "territory": "EAST",
+          "week_start": "2026-11-09"
+        },
+        {
+          "allowed_channels": [
+            "EMAIL"
+          ],
+          "brand": "A",
+          "channel_status": [
+            "EMAIL:ALLOW",
+            "REP_CALL:DENY"
+          ],
+          "eligible_channel_count": 1,
+          "engagement_count": 1,
+          "hcp_id": "HCP-002",
+          "reason_codes": [
+            "ENGAGEMENT_SIGNAL"
+          ],
+          "rx_count": 0,
+          "score": 3,
+          "tenant": "alder",
+          "territory": "EAST",
+          "week_start": "2026-11-09"
+        },
+        {
+          "allowed_channels": [],
+          "brand": "A",
+          "channel_status": [
+            "EMAIL:UNKNOWN",
+            "REP_CALL:UNKNOWN"
+          ],
+          "eligible_channel_count": 0,
+          "engagement_count": 1,
+          "hcp_id": "HCP-003",
+          "reason_codes": [
+            "ENGAGEMENT_SIGNAL",
+            "RX_MISSING",
+            "NO_ELIGIBLE_CHANNEL"
+          ],
+          "rx_count": null,
+          "score": null,
+          "tenant": "alder",
+          "territory": "WEST",
+          "week_start": "2026-11-09"
+        },
+        {
+          "allowed_channels": [
+            "REP_CALL"
+          ],
+          "brand": "B",
+          "channel_status": [
+            "EMAIL:DENY",
+            "REP_CALL:ALLOW"
+          ],
+          "eligible_channel_count": 1,
+          "engagement_count": 0,
+          "hcp_id": "HCP-004",
+          "reason_codes": [
+            "RX_SIGNAL"
+          ],
+          "rx_count": 4,
+          "score": 4,
+          "tenant": "alder",
+          "territory": "WEST",
+          "week_start": "2026-11-09"
+        }
+      ],
+      "plan": [
+        {
+          "allowed_channels": [
+            "REP_CALL"
+          ],
+          "brand": "A",
+          "hcp_id": "HCP-001",
+          "score": 16,
+          "tenant": "alder",
+          "territory": "EAST",
+          "week_start": "2026-11-09"
+        },
+        {
+          "allowed_channels": [
+            "EMAIL"
+          ],
+          "brand": "A",
+          "hcp_id": "HCP-002",
+          "score": 3,
+          "tenant": "alder",
+          "territory": "EAST",
+          "week_start": "2026-11-09"
+        },
+        {
+          "allowed_channels": [
+            "REP_CALL"
+          ],
+          "brand": "B",
+          "hcp_id": "HCP-004",
+          "score": 4,
+          "tenant": "alder",
+          "territory": "WEST",
+          "week_start": "2026-11-09"
+        }
+      ],
+      "totals": {
+        "A": 10,
+        "B": 4,
+        "overall": 14
+      }
+    },
+    "2026-11-16": {
+      "counts": {
+        "mart_rows": 4,
+        "matched_aggregate_rows": 3,
+        "plan_rows": 3
+      },
+      "mart": [
+        {
+          "allowed_channels": [
+            "REP_CALL"
+          ],
+          "brand": "A",
+          "channel_status": [
+            "EMAIL:DENY",
+            "REP_CALL:ALLOW"
+          ],
+          "eligible_channel_count": 1,
+          "engagement_count": 2,
+          "hcp_id": "HCP-001",
+          "reason_codes": [
+            "ENGAGEMENT_SIGNAL",
+            "RX_SIGNAL"
+          ],
+          "rx_count": 10,
+          "score": 16,
+          "tenant": "alder",
+          "territory": "EAST",
+          "week_start": "2026-11-16"
+        },
+        {
+          "allowed_channels": [
+            "EMAIL"
+          ],
+          "brand": "A",
+          "channel_status": [
+            "EMAIL:ALLOW",
+            "REP_CALL:DENY"
+          ],
+          "eligible_channel_count": 1,
+          "engagement_count": 1,
+          "hcp_id": "HCP-002",
+          "reason_codes": [
+            "ENGAGEMENT_SIGNAL"
+          ],
+          "rx_count": 0,
+          "score": 3,
+          "tenant": "alder",
+          "territory": "EAST",
+          "week_start": "2026-11-16"
+        },
+        {
+          "allowed_channels": [],
+          "brand": "A",
+          "channel_status": [
+            "EMAIL:UNKNOWN",
+            "REP_CALL:UNKNOWN"
+          ],
+          "eligible_channel_count": 0,
+          "engagement_count": 1,
+          "hcp_id": "HCP-003",
+          "reason_codes": [
+            "ENGAGEMENT_SIGNAL",
+            "RX_MISSING",
+            "NO_ELIGIBLE_CHANNEL"
+          ],
+          "rx_count": null,
+          "score": null,
+          "tenant": "alder",
+          "territory": "WEST",
+          "week_start": "2026-11-16"
+        },
+        {
+          "allowed_channels": [
+            "REP_CALL"
+          ],
+          "brand": "B",
+          "channel_status": [
+            "EMAIL:DENY",
+            "REP_CALL:ALLOW"
+          ],
+          "eligible_channel_count": 1,
+          "engagement_count": 0,
+          "hcp_id": "HCP-004",
+          "reason_codes": [
+            "RX_SIGNAL"
+          ],
+          "rx_count": 4,
+          "score": 4,
+          "tenant": "alder",
+          "territory": "WEST",
+          "week_start": "2026-11-16"
+        }
+      ],
+      "plan": [
+        {
+          "allowed_channels": [
+            "REP_CALL"
+          ],
+          "brand": "A",
+          "hcp_id": "HCP-001",
+          "score": 16,
+          "tenant": "alder",
+          "territory": "EAST",
+          "week_start": "2026-11-16"
+        },
+        {
+          "allowed_channels": [
+            "EMAIL"
+          ],
+          "brand": "A",
+          "hcp_id": "HCP-002",
+          "score": 3,
+          "tenant": "alder",
+          "territory": "EAST",
+          "week_start": "2026-11-16"
+        },
+        {
+          "allowed_channels": [
+            "REP_CALL"
+          ],
+          "brand": "B",
+          "hcp_id": "HCP-004",
+          "score": 4,
+          "tenant": "alder",
+          "territory": "WEST",
+          "week_start": "2026-11-16"
+        }
+      ],
+      "totals": {
+        "A": 10,
+        "B": 4,
+        "overall": 14
+      }
+    }
+  },
+  "birch": {
+    "2026-11-09": {
+      "counts": {
+        "mart_rows": 4,
+        "matched_aggregate_rows": 3,
+        "plan_rows": 3
+      },
+      "mart": [
+        {
+          "allowed_channels": [
+            "REP_CALL"
+          ],
+          "brand": "A",
+          "channel_status": [
+            "EMAIL:DENY",
+            "REP_CALL:ALLOW"
+          ],
+          "eligible_channel_count": 1,
+          "engagement_count": 2,
+          "hcp_id": "HCP-001",
+          "reason_codes": [
+            "ENGAGEMENT_SIGNAL",
+            "RX_SIGNAL"
+          ],
+          "rx_count": 10,
+          "score": 16,
+          "tenant": "birch",
+          "territory": "EAST",
+          "week_start": "2026-11-09"
+        },
+        {
+          "allowed_channels": [
+            "EMAIL"
+          ],
+          "brand": "A",
+          "channel_status": [
+            "EMAIL:ALLOW",
+            "REP_CALL:DENY"
+          ],
+          "eligible_channel_count": 1,
+          "engagement_count": 1,
+          "hcp_id": "HCP-002",
+          "reason_codes": [
+            "ENGAGEMENT_SIGNAL"
+          ],
+          "rx_count": 0,
+          "score": 3,
+          "tenant": "birch",
+          "territory": "EAST",
+          "week_start": "2026-11-09"
+        },
+        {
+          "allowed_channels": [],
+          "brand": "A",
+          "channel_status": [
+            "EMAIL:DENY",
+            "REP_CALL:DENY"
+          ],
+          "eligible_channel_count": 0,
+          "engagement_count": 1,
+          "hcp_id": "HCP-003",
+          "reason_codes": [
+            "ENGAGEMENT_SIGNAL",
+            "RX_MISSING",
+            "NO_ELIGIBLE_CHANNEL"
+          ],
+          "rx_count": null,
+          "score": null,
+          "tenant": "birch",
+          "territory": "WEST",
+          "week_start": "2026-11-09"
+        },
+        {
+          "allowed_channels": [
+            "REP_CALL"
+          ],
+          "brand": "B",
+          "channel_status": [
+            "EMAIL:DENY",
+            "REP_CALL:ALLOW"
+          ],
+          "eligible_channel_count": 1,
+          "engagement_count": 0,
+          "hcp_id": "HCP-004",
+          "reason_codes": [
+            "RX_SIGNAL"
+          ],
+          "rx_count": 4,
+          "score": 4,
+          "tenant": "birch",
+          "territory": "WEST",
+          "week_start": "2026-11-09"
+        }
+      ],
+      "plan": [
+        {
+          "allowed_channels": [
+            "REP_CALL"
+          ],
+          "brand": "A",
+          "hcp_id": "HCP-001",
+          "score": 16,
+          "tenant": "birch",
+          "territory": "EAST",
+          "week_start": "2026-11-09"
+        },
+        {
+          "allowed_channels": [
+            "EMAIL"
+          ],
+          "brand": "A",
+          "hcp_id": "HCP-002",
+          "score": 3,
+          "tenant": "birch",
+          "territory": "EAST",
+          "week_start": "2026-11-09"
+        },
+        {
+          "allowed_channels": [
+            "REP_CALL"
+          ],
+          "brand": "B",
+          "hcp_id": "HCP-004",
+          "score": 4,
+          "tenant": "birch",
+          "territory": "WEST",
+          "week_start": "2026-11-09"
+        }
+      ],
+      "totals": {
+        "A": 10,
+        "B": 4,
+        "overall": 14
+      }
+    },
+    "2026-11-16": {
+      "counts": {
+        "mart_rows": 4,
+        "matched_aggregate_rows": 3,
+        "plan_rows": 3
+      },
+      "mart": [
+        {
+          "allowed_channels": [
+            "REP_CALL"
+          ],
+          "brand": "A",
+          "channel_status": [
+            "EMAIL:DENY",
+            "REP_CALL:ALLOW"
+          ],
+          "eligible_channel_count": 1,
+          "engagement_count": 2,
+          "hcp_id": "HCP-001",
+          "reason_codes": [
+            "ENGAGEMENT_SIGNAL",
+            "RX_SIGNAL"
+          ],
+          "rx_count": 10,
+          "score": 16,
+          "tenant": "birch",
+          "territory": "EAST",
+          "week_start": "2026-11-16"
+        },
+        {
+          "allowed_channels": [
+            "EMAIL"
+          ],
+          "brand": "A",
+          "channel_status": [
+            "EMAIL:ALLOW",
+            "REP_CALL:DENY"
+          ],
+          "eligible_channel_count": 1,
+          "engagement_count": 1,
+          "hcp_id": "HCP-002",
+          "reason_codes": [
+            "ENGAGEMENT_SIGNAL"
+          ],
+          "rx_count": 0,
+          "score": 3,
+          "tenant": "birch",
+          "territory": "EAST",
+          "week_start": "2026-11-16"
+        },
+        {
+          "allowed_channels": [],
+          "brand": "A",
+          "channel_status": [
+            "EMAIL:DENY",
+            "REP_CALL:DENY"
+          ],
+          "eligible_channel_count": 0,
+          "engagement_count": 1,
+          "hcp_id": "HCP-003",
+          "reason_codes": [
+            "ENGAGEMENT_SIGNAL",
+            "RX_MISSING",
+            "NO_ELIGIBLE_CHANNEL"
+          ],
+          "rx_count": null,
+          "score": null,
+          "tenant": "birch",
+          "territory": "WEST",
+          "week_start": "2026-11-16"
+        },
+        {
+          "allowed_channels": [
+            "REP_CALL"
+          ],
+          "brand": "B",
+          "channel_status": [
+            "EMAIL:DENY",
+            "REP_CALL:ALLOW"
+          ],
+          "eligible_channel_count": 1,
+          "engagement_count": 0,
+          "hcp_id": "HCP-004",
+          "reason_codes": [
+            "RX_SIGNAL"
+          ],
+          "rx_count": 4,
+          "score": 4,
+          "tenant": "birch",
+          "territory": "WEST",
+          "week_start": "2026-11-16"
+        }
+      ],
+      "plan": [
+        {
+          "allowed_channels": [
+            "REP_CALL"
+          ],
+          "brand": "A",
+          "hcp_id": "HCP-001",
+          "score": 16,
+          "tenant": "birch",
+          "territory": "EAST",
+          "week_start": "2026-11-16"
+        },
+        {
+          "allowed_channels": [
+            "EMAIL"
+          ],
+          "brand": "A",
+          "hcp_id": "HCP-002",
+          "score": 3,
+          "tenant": "birch",
+          "territory": "EAST",
+          "week_start": "2026-11-16"
+        },
+        {
+          "allowed_channels": [
+            "REP_CALL"
+          ],
+          "brand": "B",
+          "hcp_id": "HCP-004",
+          "score": 4,
+          "tenant": "birch",
+          "territory": "WEST",
+          "week_start": "2026-11-16"
+        }
+      ],
+      "totals": {
+        "A": 10,
+        "B": 4,
+        "overall": 14
+      }
+    }
+  }
+}

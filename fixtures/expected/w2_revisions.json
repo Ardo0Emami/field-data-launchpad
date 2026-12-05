@@ -1,0 +1,19 @@
+{
+  "alder": {
+    "r1": {
+      "hold": "CONTRACT_HEADER"
+    },
+    "r2": {
+      "overall_total": 14,
+      "u1_score": 16
+    },
+    "r3": {
+      "overall_total": 15,
+      "u1_score": 17
+    },
+    "rollback_to_r2": {
+      "overall_total": 14,
+      "u1_score": 16
+    }
+  }
+}

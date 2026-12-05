@@ -18,7 +18,7 @@ files:
   row_cap: 100000
   aliases:
     rx_weekly: {hcp_ref: external_hcp_id, product: brand, period_start: week_start, total_rx: rx_count}
-  additive_columns: {}
+  additive_columns: {rx_weekly: [region_note]}
   allow_empty: false
 delivery: {cutoff_local_time: "06:00", due_local_time: "09:00"}
 alerts: {route: birch_ops}
