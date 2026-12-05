@@ -9,6 +9,7 @@ import typer
 from launchpad import __version__
 from launchpad.buildinfo import build_id
 from launchpad.config.loader import load_config
+from launchpad.control.migrate import db_app
 from launchpad.discover import discover_package
 from launchpad.doctor import exit_code, render_table, run_checks
 from launchpad.envinit import init_env
@@ -17,6 +18,7 @@ from launchpad.validate import validate_configs
 app = typer.Typer(no_args_is_help=True)
 env_app = typer.Typer(no_args_is_help=True, help="Environment files.")
 app.add_typer(env_app, name="env")
+app.add_typer(db_app, name="db", help="Database migrations.")
 
 
 @env_app.command("init")

@@ -16,6 +16,7 @@ services:
       LP_PG_API_PASSWORD: ${LP_PG_API_PASSWORD}
       LP_PG_READONLY_OPS_PASSWORD: ${LP_PG_READONLY_OPS_PASSWORD}
       LP_PG_AIRFLOW_PASSWORD: ${LP_PG_AIRFLOW_PASSWORD}
+      LAUNCHPAD_MODE: ${LAUNCHPAD_MODE}
     ports:
       - "127.0.0.1:${PG_HOST_PORT}:5432"
     volumes:
@@ -68,6 +69,24 @@ services:
       minio:
         condition: service_healthy
 
+  db-migrate:
+    <<: *svc
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+      args:
+        LAUNCHPAD_BUILD_ID: ${LAUNCHPAD_BUILD_ID:-dev}
+    image: fdl/app:dev
+    command: ["python", "-m", "launchpad.control.migrate"]
+    env_file: ${ENV_FILE:-.env}
+    environment:
+      PGHOST: postgres
+      PGDATABASE: launchpad
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
   app:
     <<: *svc
     build:
@@ -81,6 +100,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      db-migrate:
+        condition: service_completed_successfully
       minio-init:
         condition: service_completed_successfully
     healthcheck:

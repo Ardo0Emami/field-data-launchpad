@@ -12,6 +12,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --no-install-project
 COPY src ./src
+COPY db ./db
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev
 
 ARG LAUNCHPAD_BUILD_ID=dev
