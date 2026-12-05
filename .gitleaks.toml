@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Test sentinel values and generation placeholders"
+regexTarget = "match"
+regexes = [
+  '''fixture-[A-Za-z0-9_-]+''',
+  '''__GENERATE[A-Z0-9_]*__''',
+]
