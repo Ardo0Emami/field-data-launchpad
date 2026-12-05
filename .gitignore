@@ -6,3 +6,16 @@ __pycache__/
 
 # Private implementation plan (not published)
 docs/IMPLEMENTATION_PLAN.md
+
+# Local working notes
+.dev/
+
+# Python tooling and local state
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+var/
+.env
+.env.test
+*.duckdb
