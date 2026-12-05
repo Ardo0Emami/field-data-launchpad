@@ -1,0 +1,24 @@
+schema_version: 1
+config_version: 1
+tenant: alder
+timezone: America/Toronto
+source:
+  adapter: veeva_vql
+  base_url: http://mock-crm:8081/t/alder
+  allowed_origins: ["http://mock-crm:8081"]
+  secret_ref: env:ALDER_CRM_SECRET
+  id_namespace: veeva
+  bootstrap_instant: "2026-10-01T00:00:00Z"
+scope:
+  brands: [A, B]
+  territories: [EAST, WEST]
+  channels: [EMAIL, REP_CALL]
+files:
+  delimiter: ","
+  row_cap: 100000
+  aliases:
+    rx_weekly: {provider_id: external_hcp_id, brand_id: brand, week: week_start, script_total: rx_count}
+  additive_columns: {}
+  allow_empty: false
+delivery: {cutoff_local_time: "06:00", due_local_time: "09:00"}
+alerts: {route: alder_ops}

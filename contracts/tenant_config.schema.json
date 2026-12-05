@@ -1,0 +1,227 @@
+{
+  "$defs": {
+    "AlertsConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "route": {
+          "title": "Route",
+          "type": "string"
+        }
+      },
+      "required": [
+        "route"
+      ],
+      "title": "AlertsConfig",
+      "type": "object"
+    },
+    "DeliveryConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "cutoff_local_time": {
+          "default": "06:00",
+          "title": "Cutoff Local Time",
+          "type": "string"
+        },
+        "due_local_time": {
+          "default": "09:00",
+          "title": "Due Local Time",
+          "type": "string"
+        }
+      },
+      "title": "DeliveryConfig",
+      "type": "object"
+    },
+    "FilesConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "additive_columns": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "default": {},
+          "title": "Additive Columns",
+          "type": "object"
+        },
+        "aliases": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "default": {},
+          "title": "Aliases",
+          "type": "object"
+        },
+        "allow_empty": {
+          "default": false,
+          "title": "Allow Empty",
+          "type": "boolean"
+        },
+        "delimiter": {
+          "enum": [
+            ",",
+            ";"
+          ],
+          "title": "Delimiter",
+          "type": "string"
+        },
+        "row_cap": {
+          "default": 100000,
+          "maximum": 100000,
+          "minimum": 1,
+          "title": "Row Cap",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "delimiter"
+      ],
+      "title": "FilesConfig",
+      "type": "object"
+    },
+    "ScopeConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "brands": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Brands",
+          "type": "array"
+        },
+        "channels": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Channels",
+          "type": "array"
+        },
+        "territories": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Territories",
+          "type": "array"
+        }
+      },
+      "required": [
+        "brands",
+        "territories",
+        "channels"
+      ],
+      "title": "ScopeConfig",
+      "type": "object"
+    },
+    "SourceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "enum": [
+            "veeva_vql",
+            "salesforce_soql"
+          ],
+          "title": "Adapter",
+          "type": "string"
+        },
+        "allowed_origins": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Allowed Origins",
+          "type": "array"
+        },
+        "base_url": {
+          "title": "Base Url",
+          "type": "string"
+        },
+        "bootstrap_instant": {
+          "format": "date-time",
+          "title": "Bootstrap Instant",
+          "type": "string"
+        },
+        "id_namespace": {
+          "title": "Id Namespace",
+          "type": "string"
+        },
+        "secret_ref": {
+          "title": "Secret Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "adapter",
+        "base_url",
+        "allowed_origins",
+        "secret_ref",
+        "id_namespace",
+        "bootstrap_instant"
+      ],
+      "title": "SourceConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "alerts": {
+      "$ref": "#/$defs/AlertsConfig"
+    },
+    "config_version": {
+      "minimum": 1,
+      "title": "Config Version",
+      "type": "integer"
+    },
+    "delivery": {
+      "$ref": "#/$defs/DeliveryConfig",
+      "default": {
+        "cutoff_local_time": "06:00",
+        "due_local_time": "09:00"
+      }
+    },
+    "files": {
+      "$ref": "#/$defs/FilesConfig"
+    },
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "scope": {
+      "$ref": "#/$defs/ScopeConfig"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceConfig"
+    },
+    "tenant": {
+      "title": "Tenant",
+      "type": "string"
+    },
+    "timezone": {
+      "title": "Timezone",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "config_version",
+    "tenant",
+    "timezone",
+    "source",
+    "scope",
+    "files",
+    "alerts"
+  ],
+  "title": "TenantConfig",
+  "type": "object"
+}
