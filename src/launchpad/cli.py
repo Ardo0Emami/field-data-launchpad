@@ -1,3 +1,6 @@
+import json
+import os
+from dataclasses import asdict
 from pathlib import Path
 from typing import Annotated
 
@@ -5,6 +8,7 @@ import typer
 
 from launchpad import __version__
 from launchpad.buildinfo import build_id
+from launchpad.doctor import exit_code, render_table, run_checks
 from launchpad.envinit import init_env
 
 app = typer.Typer(no_args_is_help=True)
@@ -25,6 +29,17 @@ def env_init(
         typer.echo(f"{out} exists; use --force to overwrite", err=True)
         raise typer.Exit(2) from None
     typer.echo(str(out))
+
+
+@app.command()
+def doctor(
+    quick: Annotated[bool, typer.Option("--quick", help="Skip the conditional-write self-test.")] = False,
+    as_json: Annotated[bool, typer.Option("--json")] = False,
+) -> None:
+    """Check mode guards, PostgreSQL and the object store."""
+    rows = run_checks(os.environ, quick)
+    typer.echo(json.dumps([asdict(r) for r in rows]) if as_json else render_table(rows))
+    raise typer.Exit(exit_code(rows))
 
 
 def _version(value: bool) -> None:

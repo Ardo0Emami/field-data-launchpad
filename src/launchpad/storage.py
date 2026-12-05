@@ -44,6 +44,10 @@ class S3ObjectStore:
     def __init__(self, client: Any) -> None:
         self._c = client
 
+    @property
+    def client(self) -> Any:
+        return self._c
+
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> "S3ObjectStore":
         env = os.environ if env is None else env
