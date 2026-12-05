@@ -4,11 +4,13 @@ All data here is synthetic and deterministic. `scripts/gen_fixtures.py` writes e
 
 ## Weeks and instants (UTC)
 
+birch (America/Vancouver) is on permanent UTC-7 from 2026-03-08 under the pinned tzdata rules.
+
 | Week | Monday | alder cutoff / due | birch cutoff / due |
 |---|---|---|---|
 | W0 | 2026-11-02 | — | — |
-| W1 | 2026-11-09 | 2026-11-18T11:00Z / 14:00Z | 2026-11-18T14:00Z / 17:00Z |
-| W2 | 2026-11-16 | 2026-11-25T11:00Z / 14:00Z | 2026-11-25T14:00Z / 17:00Z |
+| W1 | 2026-11-09 | 2026-11-18T11:00Z / 14:00Z | 2026-11-18T13:00Z / 16:00Z |
+| W2 | 2026-11-16 | 2026-11-25T11:00Z / 14:00Z | 2026-11-25T13:00Z / 16:00Z |
 | W3 | 2026-11-23 | — | — |
 
 ## People and identities (both tenants)

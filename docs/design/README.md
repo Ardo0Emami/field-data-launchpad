@@ -45,6 +45,7 @@ All documents were cross-reviewed against the spec and against each other. The d
 | D15 | **Version matrix.** Python 3.11; Glue 5.0 (Spark 3.5.4); Airflow 3.1.8 in its own image with an external app venv; PostgreSQL 16; Lambda base `python:3.12`; TypeScript 5.x; kind/EKS 1.36. | 01, 09, ADR-003 |
 | D16 | **Example vocabulary** is fixed to the spec: brands `A,B`, territories `EAST,WEST`, channels `EMAIL,REP_CALL`, alder `America/Toronto`, birch `America/Vancouver`, W1 due Wed 2026-11-18 09:00 local. Service ports are as in 09 §1.2 (mock-crm 8081, scorer host port 9100). | all |
 | D17 | **Credentials.** Every demo/test credential (PostgreSQL roles, MinIO, Airflow admin, site users, CRM secrets, JWT and cursor keys) lives only in the git-ignored `.env` / `.env.test`, generated from committed examples by `launchpad env init` with random `fixture-` values. Site login is `POST /v1/auth/login` (demo/test only) backed by `configs/users.yml` (non-secret scopes) and `LP_USER_PASSWORD__*`. | 06, 09 |
+| D18 | **Time zone rules come only from the pinned `tzdata` package** (`zoneinfo.reset_tzpath(to=[])` at import), never from the host, so every machine computes identical week bounds and cutoffs. tzdata 2026.6 puts America/Vancouver on permanent UTC-7 from 2026-03-08; birch weeks are therefore always 168 hours after that date, and the 167/169-hour DST cases are exercised with America/Toronto. A tzdata upgrade is a reviewed change with its A04 tests. | 02, 08, fixtures |
 
 ## Resolved questions
 

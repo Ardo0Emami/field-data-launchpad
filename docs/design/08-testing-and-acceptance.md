@@ -101,7 +101,7 @@ Failure fixtures (spec line 158 list + A03/A05/A07 needs), under `fixtures/edge/
 | `wrong_warehouse_counts` | `faults/points/warehouse_drop_rows.yml` (section 4) | `DQ_RECONCILIATION` |
 | `duplicate`, `tombstone`, `identity_conflict`, `rejected_version`, `unknown_brand` | A05 injections over the isolated capture | hold/exclude as 04 prescribes |
 | `sql_fanout` | deliberately fan-out mart model `bad_mart.sql`, run only by the test | dbt/gate count identity fails |
-| `dst/` | Configured tenant zones (alder America/Toronto, birch America/Vancouver): week 2026-10-26 (169 h, fall back 2026-11-01) and week 2027-03-08 (167 h, spring forward 2027-03-14); cross-zone cutoff using both tenant zones | `expected/dst_weeks.json` |
+| `dst/` | Configured tenant zones (alder America/Toronto, birch America/Vancouver): Toronto week 2026-10-26 (169 h, fall back 2026-11-01) and week 2027-03-08 (167 h, spring forward 2027-03-14); Vancouver weeks are 168 h after 2026-03-08 (permanent UTC-7, D18); cross-zone cutoff using both tenant zones | `expected/dst_weeks.json` |
 
 ## 3. Fixture-to-test independence checks
 

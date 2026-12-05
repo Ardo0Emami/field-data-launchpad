@@ -62,22 +62,22 @@ ROWS = [
         "2026-03-11T16:00:00Z",
     ),
     (
-        VANCOUVER,
+        VANCOUVER,  # tzdata 2026.6: British Columbia keeps UTC-7 after 2026-03-08, no fall-back
         "2026-10-26",
         "2026-10-26T07:00:00Z",
-        "2026-11-02T08:00:00Z",
-        169,
-        "2026-11-04T14:00:00Z",
-        "2026-11-04T17:00:00Z",
+        "2026-11-02T07:00:00Z",
+        168,
+        "2026-11-04T13:00:00Z",
+        "2026-11-04T16:00:00Z",
     ),
     (
         VANCOUVER,
         "2026-11-09",
-        "2026-11-09T08:00:00Z",
-        "2026-11-16T08:00:00Z",
+        "2026-11-09T07:00:00Z",
+        "2026-11-16T07:00:00Z",
         168,
-        "2026-11-18T14:00:00Z",
-        "2026-11-18T17:00:00Z",
+        "2026-11-18T13:00:00Z",
+        "2026-11-18T16:00:00Z",
     ),
     (
         TORONTO,
@@ -101,10 +101,10 @@ def test_a04_instants_table(tz: str, ws: str, start: str, end: str, hours: int, 
     assert due(tz, w) == z(due_s)
 
 
-@pytest.mark.parametrize("tz", [TORONTO, VANCOUVER])
-def test_a04_spring_2027_is_167h(tz: str) -> None:
+@pytest.mark.parametrize(("tz", "hours"), [(TORONTO, 167), (VANCOUVER, 168)])
+def test_a04_spring_2027_week_length(tz: str, hours: int) -> None:
     s, e = week_bounds(tz, date(2027, 3, 8))
-    assert e - s == timedelta(hours=167)
+    assert e - s == timedelta(hours=hours)
 
 
 def test_a04_half_open_edges() -> None:

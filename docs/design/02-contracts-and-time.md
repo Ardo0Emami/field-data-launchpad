@@ -204,7 +204,7 @@ def lateness(published_at, due_utc): return max(timedelta(0), published_at - due
 
 `at_local` builds the local wall time with `fold=0`, converts to UTC and converts back; if the round trip differs (gap/ambiguity) it raises `ConfigError` (cannot occur on Mon 00:00 or Wed 06:00/09:00 in the two demo zones; DST changes on Sundays). **Never add 7×24h to the start instant**: weeks are 167, 168 or 169 hours. Intervals are half-open `[start, end)`. Receipt/capture comparisons against a cutoff are inclusive (`<= cutoff`), matching the capture window `(lo, upper]`.
 
-Exact instants (DST 2026: starts Sun 2026-03-08, ends Sun 2026-11-01, both zones):
+Exact instants. Rules come from the pinned `tzdata` package only (D18). DST 2026 starts Sun 2026-03-08 in both zones; Toronto falls back on Sun 2026-11-01, while British Columbia stays on UTC-7 permanently from 2026-03-08 (tzdata 2026.6), so Vancouver has no 169-hour week:
 
 | Tenant | `week_start` | `start` (UTC) | `end` (UTC) | Hours | Cutoff (UTC) | Due (UTC) |
 |---|---|---|---|---|---|---|
@@ -212,8 +212,8 @@ Exact instants (DST 2026: starts Sun 2026-03-08, ends Sun 2026-11-01, both zones
 | alder | 2026-10-26 | 2026-10-26T04:00:00Z | 2026-11-02T05:00:00Z | **169** | 2026-11-04T11:00:00Z | 2026-11-04T14:00:00Z |
 | alder | 2026-11-09 (W1) | 2026-11-09T05:00:00Z | 2026-11-16T05:00:00Z | 168 | 2026-11-18T11:00:00Z | 2026-11-18T14:00:00Z |
 | birch | 2026-03-02 | 2026-03-02T08:00:00Z | 2026-03-09T07:00:00Z | **167** | 2026-03-11T13:00:00Z | 2026-03-11T16:00:00Z |
-| birch | 2026-10-26 | 2026-10-26T07:00:00Z | 2026-11-02T08:00:00Z | **169** | 2026-11-04T14:00:00Z | 2026-11-04T17:00:00Z |
-| birch | 2026-11-09 (W1) | 2026-11-09T08:00:00Z | 2026-11-16T08:00:00Z | 168 | 2026-11-18T14:00:00Z | 2026-11-18T17:00:00Z |
+| birch | 2026-10-26 | 2026-10-26T07:00:00Z | 2026-11-02T07:00:00Z | 168 | 2026-11-04T13:00:00Z | 2026-11-04T16:00:00Z |
+| birch | 2026-11-09 (W1) | 2026-11-09T07:00:00Z | 2026-11-16T07:00:00Z | 168 | 2026-11-18T13:00:00Z | 2026-11-18T16:00:00Z |
 
 Report fields recorded per release: `week_start` (date), `week_start_utc`, `week_end_utc`, selected package `arrival_at`, capture cutoff (the run's cutoff and the reaching capture's `upper`), `published_at`, `lateness`. A scheduled run's cutoff is `cutoff()`. A correction supplies a new cutoff (≥ the original) plus a mandatory reason; both are pinned in `run_key`.
 
